@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dumbbell. 哑铃燃脂七日</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F6F2EC">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#F6F2EC;color:#22221E;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(rgba(34,34,30,.055) 1.2px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 70px}
+/* hero */
+.hero{text-align:center;padding:46px 0 10px}
+.hero .en{font-family:Georgia,"Times New Roman",serif;font-size:2.55rem;font-weight:700;letter-spacing:.01em;line-height:1.15}
+.hero .en i{font-style:italic;color:#B96A84}
+.hero .zh{font-size:.82rem;color:#8B8578;margin-top:10px;letter-spacing:.14em}
+.hero .num{display:inline-block;margin-top:14px;background:#22221E;color:#F6F2EC;font-family:Georgia,serif;font-size:.72rem;letter-spacing:.22em;padding:6px 18px;border-radius:99px}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:22px 2px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.8px solid #22221E;border-radius:99px;padding:8px 15px;background:#FFFDF8;font-family:inherit;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:.15s}
+.tab .dn{font-family:Georgia,serif;font-weight:700;font-size:.78rem}
+.tab .tt{font-size:.68rem;color:#6B6557}
+.tab .chip{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(34,34,30,.28)}
+.tab.cur{background:#22221E;color:#F6F2EC}
+.tab.cur .tt{color:#D8D4C8}
+.tab.cur .chip{border-color:#F6F2EC}
+.tab.done .chip{background:#3E9B57;border-color:#3E9B57}
+.tab.done .dn::after{content:" ✓"}
+/* day head */
+.dhead{display:flex;align-items:baseline;gap:12px;margin:26px 0 6px;flex-wrap:wrap}
+.dhead .big{font-family:Georgia,serif;font-size:1.7rem;font-weight:700}
+.dhead .sub{font-size:.86rem;color:#6B6557}
+.dhead .meta{font-size:.66rem;color:#A39C8C;font-family:Courier New,monospace;letter-spacing:.1em;margin-left:auto}
+/* sections */
+.sec{margin-top:18px}
+.sname{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sname .tag{font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;padding:3px 13px;border-radius:99px;background:#22221E;color:#F6F2EC}
+.sname .tag.w{background:#E9DD9C;color:#5C531F}
+.sname .tag.c{background:#CDE4D2;color:#2E5C40}
+.sname .cnt{font-size:.62rem;color:#A39C8C;font-family:Courier New,monospace;letter-spacing:.12em}
+.sname .sok{margin-left:auto;font-size:.68rem;font-weight:800;color:#3E9B57;opacity:0;transition:.2s}
+.sec.full .sok{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.mv{border:1.6px solid #22221E;border-radius:12px;padding:9px 14px;font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-size:.92rem;font-weight:700;letter-spacing:.03em;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:2px 2.5px 0 rgba(34,34,30,.14);transition:.16s;position:relative}
+.mv:nth-child(3n+1){transform:rotate(-.5deg)}
+.mv:nth-child(3n+2){transform:rotate(.45deg)}
+.mv:active{transform:scale(.96)}
+.mv.on{background:#22221E!important;color:#F6F2EC!important;border-color:#22221E;transform:rotate(0)}
+.mv.on::after{content:"✓";position:absolute;top:-7px;right:-7px;width:19px;height:19px;border-radius:50%;background:#3E9B57;color:#FFF;font-size:.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif}
+/* colors per section */
+.w-chip .mv{background:#FBF3D9}
+.c0 .mv{background:#FCE3EC}
+.c1 .mv{background:#E1ECF6}
+.c2 .mv{background:#FDE7DB}
+.c3 .mv{background:#E4F0E4}
+.c4 .mv{background:#EFE6F8}
+.w2-chip .mv{background:#E6F2EA}
+/* footer */
+.week{margin-top:34px;text-align:center;display:none}
+.week.on{display:block}
+.week .wtxt{font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:#B96A84}
+.quote{text-align:center;margin-top:30px;font-family:Georgia,serif;font-style:italic;font-size:.85rem;color:#8B8578}
+.care{margin-top:16px;text-align:center;font-size:.6rem;color:#A39C8C}
+.foot{text-align:center;margin-top:26px;padding-top:16px;border-top:1.5px dashed #D8D2C4}
+.foot p{font-size:.56rem;color:#A39C8C;letter-spacing:.18em;font-family:Courier New,monospace}
+#toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%) translateY(10px);background:#22221E;color:#F6F2EC;font-size:.72rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="en">Seven <i>Days</i></div>
+  <div class="zh">哑铃燃脂塑形 · 第一周七课</div>
+  <div class="num" id="progNum">0 / 7 DAYS</div>
+ </header>
+
+ <nav class="tabs" id="tabs"></nav>
+
+ <div class="dhead">
+  <span class="big" id="dTitle">DAY 1</span>
+  <span class="sub" id="dSub"></span>
+  <span class="meta" id="dMeta"></span>
+ </div>
+
+ <main id="board"></main>
+
+ <div class="week" id="week"><div class="wtxt">Week 1 complete — you showed up seven times. 🎉</div></div>
+
+ <p class="quote">one day at a time · one dumbbell at a time.</p>
+ <p class="care">动作请量力而行，量力选择重量；如有持续疼痛请咨询专业人士。本页非医疗建议。</p>
+
+ <footer class="foot"><p>DUMBBELL · SEVEN DAYS · EST. 2026</p></footer>
+</div>
+<div id="toast"></div>
+<script>
+/* ===== data（DAY1-7 · 每行一张纸片 · 斜杠组合照原文） ===== */
+var DAYS=[{day:1,title:"全身流动唤醒",color:"#F2B7CE",warm:["三角式/扭转式","脊柱卷动/扭转","侧弓步/扭转"],core:[["挤压卷腹/快速拍打","挺身式"],["侧撑上腿摆动"],["侧弓步架式深蹲/硬拉式","侧弓步单边拉背/提拉推举"],["单膝跪地推拉","弓步蹲推举"],["单边拉/单边摆动"]],cool:["婴儿式","弓步式"]},{day:2,title:"后链与划船启动",color:"#7FA9C4",warm:["弓步式前后滑动","侧弓步滑动","弓步式转体"],core:[["四足后蹬推起","俯身后拉抬起/抬腿"],["桥式摆腿","桥式顶髋/哑铃摆动"],["侧板撑抬腿/侧举挤压","侧卷腹"],["双哑铃划船/飞机式蹬起","双哑铃反向飞鸟/飞机式飞鸟"],["下蹲/后交叉蹲/二头弯举","下蹲/后撤步蹲/手臂前平举"]],cool:["婴儿式","侧弓步式","侧弓步扭转式"]},{day:3,title:"臀腿激活建立",color:"#F4A261",warm:["站立脊柱卷动/宽姿站立脊柱摆动","侧弓步开髋/反向支撑"],core:[["侧卧蚌式/侧撑蚌式开合"],["四足位对侧开合","高位支撑单腿蹬收"],["后撤弓步抬膝/二头肌弯举","弓步蹲肩上架式/肩上推举"],["螃蟹行走/前平举","单腿站立斜向伸展"],["相扑深蹲/哑铃弯举&推举","行走burpee"]],cool:["鸽子式","前屈","胸椎伸展"]},{day:4,title:"上下肢整合",color:"#8FBF9F",warm:["侧弓步伸展","弓步伸展","三角式伸展","牛猫式"],core:[["四足位多侧多向收缩","侧卧蚌式/侧撑蚌式开合"],["俯卧挺身/手臂回拉","高位支撑交替收腿"],["半蹲姿交替转体/前平举","深蹲推举/深蹲推举外展"],["弓步蹲/二头弯举/飞机式","侧弓步蹲/前平举"],["侧板撑转体","单膝跪地夹臂俯卧撑"]],cool:["鸽子式","前屈","躺式呼吸"]},{day:5,title:"核心与推举基础",color:"#B79FD4",warm:["山式","弓步伸展","侧弓步"],core:[["转体卷腹/直腿转体卷腹","侧板撑转体"],["俯卧对侧抬手脚","双腿摆动/支撑"],["侧弓步/侧弓步推举","弓步蹲/弓步蹲推举"],["深蹲推举","后撤弓步抬膝"],["单膝跪三头肌伸展/弓步三头肌伸展","相扑蹲/手臂绕环"]],cool:["坐姿反向伸展","前屈式","鸽子式"]},{day:6,title:"核心稳定强化",color:"#E8A87C",warm:["弓步伸展","侧弓步伸展","蛙式"],core:[["仰卧快速拍打/伸展","平板式交替抬腿"],["四足位对侧抬起","跪地俯卧撑"],["后撤弓步二头弯举/收腿拉背","侧弓步前平举/收回上举"],["侧撑蹲推摆动","侧卧双腿摆动"],["相扑蹲/手臂交替二头弯举","借力推举"]],cool:["侧弓步脊柱扭转","鸽子式","前屈式"]},{day:7,title:"启动阶段整合",color:"#6FB3B8",warm:["山式","站式","三角式"],core:[["仰卧交替点地/转体/伸直","侧支撑顶起旋转","俯卧挺身/双腿摆动"],["单腿臀桥式/单腿摆动","四足位单腿摆动"],["后撤弓步二头弯举/上举","爬行俯卧撑","俯卧双手后拉/双腿摆动"],["蹲姿哑铃摆动/蹲姿上举","俯卧撑/四肢抬起","魔鬼推举","相扑深蹲/提踵相扑深蹲"],["侧平举/侧平举侧抬腿","反向飞鸟/单腿后抬","反向提拉/单腿后抬"]],cool:["弓步式","弓步转体","鸽子式"]}];
+var SECN=["热身准备","主体训练 A","主体训练 B","主体训练 C","主体训练 D","主体训练 E","放松恢复"];
+var SHORT=["全身流动","划船启动","臀腿激活","上下肢","核心推举","核心稳定","整合"];
+
+var $=function(i){return document.getElementById(i)};
+var KEY="dumbbell.done.v1";
+var done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1400)}
+
+function dayMoves(d){
+ var D=DAYS[d-1],arr=[];
+ for(var s=0;s<7;s++){
+  var list=s===0?D.warm:(s===6?D.cool:D.core[s-1]);
+  for(var i=0;i<list.length;i++)arr.push({k:"d"+d+"-s"+s+"-"+i,n:list[i],s:s});
+ }
+ return arr;
+}
+function dayDoneCount(d){
+ var a=dayMoves(d),c=0;
+ for(var i=0;i<a.length;i++)if(done[a[i].k])c++;
+ return c;
+}
+function dayDone(d){return dayDoneCount(d)===dayMoves(d).length}
+
+function renderTabs(){
+ var h="";
+ for(var d=1;d<=7;d++){
+  h+='<button class="tab'+(d===cur?' cur':'')+(dayDone(d)?' done':'')+'" onclick="pick('+d+')"><span class="chip"></span><span class="dn">DAY '+d+'</span><span class="tt">'+SHORT[d-1]+'</span></button>';
+ }
+ $('tabs').innerHTML=h;
+ var n=0;for(var i=1;i<=7;i++)if(dayDone(i))n++;
+ $('progNum').textContent=n+" / 7 DAYS";
+ if(n===7)$('week').classList.add('on');else $('week').classList.remove('on');
+}
+
+var cur=1;
+function pick(d){cur=d;renderTabs();renderDay()}
+function toggle(k){
+ if(done[k]){delete done[k]}
+ else{done[k]=1;toast("✓ 干得漂亮")}
+ save();renderTabs();renderDay(true);
+}
+function renderDay(keepScroll){
+ var D=DAYS[cur-1],h="",total=0,mv=0;
+ for(var s=0;s<7;s++){
+  var list=s===0?D.warm:(s===6?D.cool:D.core[s-1]);
+  var cls=s===0?"w-chip":(s===6?"w2-chip":"c"+(s-1));
+  var tcls=s===0?"w":(s===6?"c":"");
+  var all=true;
+  var ch="";
+  for(var i=0;i<list.length;i++){
+   var k="d"+cur+"-s"+s+"-"+i;
+   var on=!!done[k];
+   if(!on)all=false;
+   ch+='<div class="mv'+(on?' on':'')+'" data-k="'+k+'" onclick="toggle(\''+k+'\')">'+list[i]+'</div>';
+  }
+  total+=list.length;
+  var dn=list.filter(function(x,ix){return done["d"+cur+"-s"+s+"-"+ix]}).length;
+  mv+=dn;
+  h+='<section class="sec'+(all?' full':'')+'"><div class="sname"><span class="tag '+tcls+'">'+SECN[s]+'</span><span class="cnt">'+dn+"/"+list.length+'</span><span class="sok">✓ 已完成</span></div><div class="chips '+cls+'">'+ch+'</div></section>';
+ }
+ $('dTitle').textContent="DAY "+cur;
+ $('dSub').textContent=D.title;
+ $('dMeta').textContent=mv+"/"+total+" MOVES";
+ $('board').innerHTML=h;
+ if(!keepScroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderTabs();
+renderDay();
+</script>
+</body>
+</html>
